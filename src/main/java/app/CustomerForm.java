@@ -87,6 +87,7 @@ public class CustomerForm extends javax.swing.JFrame {
         jButton2.setText("Запази избрания ред");
 
         jButton3.setText("Изтрий ред");
+        jButton3.addActionListener(this::jButton3ActionPerformed);
 
         jButton4.setText("Търси по име/телефон");
 
@@ -174,6 +175,41 @@ public class CustomerForm extends javax.swing.JFrame {
     private void jRadioButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jRadioButton2ActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_jRadioButton2ActionPerformed
+
+    private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
+
+    int selectedRow = jTable1.getSelectedRow();
+
+    if (selectedRow == -1) {
+        javax.swing.JOptionPane.showMessageDialog(this,
+                "Моля, изберете клиент!");
+        return;
+    }
+
+    String name = jTable1.getValueAt(selectedRow, 0).toString();
+    String phone = jTable1.getValueAt(selectedRow, 1).toString();
+
+    int confirm = javax.swing.JOptionPane.showConfirmDialog(
+            this,
+            "Сигурни ли сте, че искате да изтриете клиента?",
+            "Потвърждение",
+            javax.swing.JOptionPane.YES_NO_OPTION
+    );
+
+    if (confirm == javax.swing.JOptionPane.YES_OPTION) {
+        CustomerRepository repository = new CustomerRepository();
+
+        Customer customer = repository.getCustomerByNameAndPhone(name, phone);
+
+        if (customer != null) {
+            repository.deleteCustomer(customer.getId());
+
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "Клиентът е изтрит успешно!");
+        }
+    }
+
+    }//GEN-LAST:event_jButton3ActionPerformed
 
     /**
      * @param args the command line arguments

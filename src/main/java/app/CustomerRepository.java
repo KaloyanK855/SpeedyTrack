@@ -68,6 +68,38 @@ public class CustomerRepository {
 
         return customers;
     }
+    public Customer getCustomerByNameAndPhone(String name, String phone) {
+    Connect connect = new Connect();
+
+    try {
+        String sql = "SELECT * FROM customers WHERE name = ? AND phone = ?";
+        PreparedStatement stmt = connect.getConnection().prepareStatement(sql);
+
+        stmt.setString(1, name);
+        stmt.setString(2, phone);
+
+        ResultSet rs = stmt.executeQuery();
+
+        if (rs.next()) {
+            return new Customer(
+                rs.getInt("id"),
+                rs.getString("name"),
+                rs.getString("phone"),
+                rs.getString("address")
+            );
+        }
+
+        rs.close();
+        stmt.close();
+
+    } catch (SQLException e) {
+        System.out.println(e.getMessage());
+    } finally {
+        connect.close();
+    }
+
+    return null;
+}
 
     public void updateCustomer(Customer customer) {
         Connect connect = new Connect();

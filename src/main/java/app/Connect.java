@@ -14,8 +14,13 @@ public class Connect {
 
     public Connect() {
         try {
-            conn = DriverManager.getConnection("jdbc:sqlite:speedytrack.db");
-            System.out.println("Successfully connected to database!");
+           conn = DriverManager.getConnection("jdbc:sqlite:speedytrack.db");
+
+try (java.sql.Statement stmt = conn.createStatement()) {
+    stmt.execute("PRAGMA foreign_keys = ON");
+}
+
+System.out.println("Successfully connected to database!");
         } catch (SQLException e) {
             throw new RuntimeException("Database connection failed!", e);
         }

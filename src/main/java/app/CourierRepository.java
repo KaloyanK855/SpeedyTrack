@@ -107,11 +107,11 @@ public void updateCourier(Courier courier) {
         Connect connect = new Connect();
 
         try {
-            String sql = "SELECT * FROM couriers WHERE name LIKE ?";
+            String sql = "SELECT * FROM couriers WHERE name LIKE ? OR phone LIKE ?";
             PreparedStatement stmt = connect.getConnection().prepareStatement(sql);
 
             stmt.setString(1, "%" + name + "%");
-
+            stmt.setString(2, "%" + name + "%");
             ResultSet rs = stmt.executeQuery();
 
             while (rs.next()) {

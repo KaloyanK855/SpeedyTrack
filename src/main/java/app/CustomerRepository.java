@@ -113,10 +113,16 @@ public class CustomerRepository {
         Connect connect = new Connect();
 
         try {
-            String sql = "SELECT * FROM customers WHERE name LIKE ?";
-            PreparedStatement stmt = connect.getConnection().prepareStatement(sql);
+          String sql = "SELECT * FROM customers "
+        + "WHERE LOWER(name) LIKE LOWER(?) "
+        + "OR phone LIKE ? "
+        + "OR LOWER(address) LIKE LOWER(?)";
 
-            stmt.setString(1, "%" + name + "%");
+PreparedStatement stmt = connect.getConnection().prepareStatement(sql);
+
+stmt.setString(1, "%" + name + "%");
+stmt.setString(2, "%" + name + "%");
+stmt.setString(3, "%" + name + "%");
 
             ResultSet rs = stmt.executeQuery();
 
